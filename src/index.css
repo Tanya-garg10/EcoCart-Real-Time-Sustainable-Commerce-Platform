@@ -1,0 +1,141 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 140 20% 98%;
+    --foreground: 150 30% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 150 30% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 150 30% 10%;
+
+    --primary: 152 60% 36%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 38 60% 55%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 140 15% 93%;
+    --muted-foreground: 150 10% 45%;
+
+    --accent: 152 40% 90%;
+    --accent-foreground: 152 60% 25%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 140 15% 88%;
+    --input: 140 15% 88%;
+    --ring: 152 60% 36%;
+
+    --radius: 0.75rem;
+
+    --eco-leaf: 142 72% 42%;
+    --eco-earth: 28 55% 50%;
+    --eco-ocean: 200 65% 48%;
+    --eco-sand: 38 40% 88%;
+    --eco-moss: 155 35% 28%;
+    --eco-glow: 152 80% 55%;
+
+    --sidebar-background: 150 25% 96%;
+    --sidebar-foreground: 150 20% 20%;
+    --sidebar-primary: 152 60% 36%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 152 40% 90%;
+    --sidebar-accent-foreground: 152 60% 25%;
+    --sidebar-border: 140 15% 88%;
+    --sidebar-ring: 152 60% 36%;
+  }
+
+  .dark {
+    --background: 150 20% 6%;
+    --foreground: 140 15% 93%;
+
+    --card: 150 20% 9%;
+    --card-foreground: 140 15% 93%;
+
+    --popover: 150 20% 9%;
+    --popover-foreground: 140 15% 93%;
+
+    --primary: 152 60% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 38 50% 45%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 150 15% 15%;
+    --muted-foreground: 140 10% 60%;
+
+    --accent: 152 30% 18%;
+    --accent-foreground: 152 50% 75%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 150 15% 18%;
+    --input: 150 15% 18%;
+    --ring: 152 60% 45%;
+
+    --eco-leaf: 142 65% 50%;
+    --eco-earth: 28 45% 45%;
+    --eco-ocean: 200 55% 45%;
+    --eco-sand: 38 25% 25%;
+    --eco-moss: 155 30% 40%;
+    --eco-glow: 152 70% 50%;
+
+    --sidebar-background: 150 20% 8%;
+    --sidebar-foreground: 140 15% 90%;
+    --sidebar-primary: 152 60% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 152 30% 18%;
+    --sidebar-accent-foreground: 152 50% 75%;
+    --sidebar-border: 150 15% 18%;
+    --sidebar-ring: 152 60% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer utilities {
+  .eco-gradient {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--eco-leaf)) 50%, hsl(var(--eco-ocean)) 100%);
+  }
+
+  .eco-gradient-text {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--eco-leaf)) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .eco-card-hover {
+    @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
+  }
+
+  .eco-glow {
+    box-shadow: 0 0 30px -5px hsl(var(--eco-glow) / 0.3);
+  }
+
+  .glass {
+    backdrop-filter: blur(12px);
+    background: hsl(var(--background) / 0.8);
+  }
+}
